@@ -829,6 +829,30 @@
     }
     footer a { color: #7dd3fc; margin-left: 10px; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
+    .footer-directory-badges {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-directory-badges a {
+      margin-left: 0;
+      display: inline-flex;
+      align-items: center;
+      opacity: 0.88;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .footer-directory-badges a:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .footer-directory-badges img {
+      display: block;
+      height: 38px;
+      width: auto;
+    }
 
     .lightbox {
       position: fixed;
@@ -1091,6 +1115,9 @@
       <span data-i18n="footerNote"></span>
       <a href="#faq" id="footerFaqLink"></a>
       <a href="privacy.html" id="footerPrivacyLink" data-i18n="privacyLink"></a>
+      <div class="footer-directory-badges">
+        <a href="https://macpip.com/apps/sintemed?ref=badge" target="_blank" rel="noopener"><img src="https://macpip.com/badge/sintemed.svg" height="38" alt="Listed on MacPip" loading="lazy" referrerpolicy="no-referrer" /></a>
+      </div>
     </div>
   </footer>
 
