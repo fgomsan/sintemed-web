@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SinteMed — Tus informes médicos ordenados. Toda la consulta para hablar con tu médico.</title>
-  <meta name="description" content="Prepara tus consultas médicas o las de tus padres en iPhone, iPad y Mac: medicación, alergias, dudas e informes ordenados en una hoja A4 clara con tus originales detrás. 1.ª visita gratis, después pago único sin suscripciones." />
+  <meta name="description" content="Prepara tus consultas médicas o las de tus padres en iPhone, iPad, Mac, Android y Windows: medicación, alergias, dudas e informes ordenados en una hoja A4 clara con tus originales detrás. 1.ª visita gratis, después pago único sin suscripciones." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SinteMed — Tus informes médicos ordenados en iPhone, iPad y Mac" />
+  <meta property="og:title" content="SinteMed — Tus informes médicos ordenados en iPhone, iPad, Mac, Android y Windows" />
   <meta property="og:description" content="No gastes tu consulta buscando papeles. Dedícala a hablar con tu médico. Hoja A4 con conclusiones literales y tus informes originales detrás. Tus datos nunca salen de tu dispositivo." />
   <meta property="og:image" content="media/story_04.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -202,17 +202,6 @@
       .lang-bar { display: none; }
       .lang-select { display: inline-block; max-width: 185px; }
     }
-    @media (max-width: 640px) {
-      .container { padding: 0 16px; }
-      .brand img { width: 32px; height: 32px; border-radius: 8px; }
-      .brand span { font-size: 17.5px; }
-      .lang-select { padding: 7px 11px; font-size: 13px; max-width: 165px; }
-      .nav-author-link { display: none; }
-      .nav-cta { padding: 7px 11px; font-size: 12px; white-space: normal; text-align: center; line-height: 1.2; }
-      .story-grid, .features-grid { grid-template-columns: 1fr; }
-      .cta-row { flex-direction: column; align-items: stretch; }
-      .cta-row .btn-primary, .cta-row .btn-secondary, .cta-row .btn-store { width: 100%; }
-    }
 
     .hero {
       padding: 64px 0 52px;
@@ -289,18 +278,22 @@
     }
     .btn-primary:hover, .btn-secondary:hover, .btn-store:hover { transform: translateY(-2px); }
     .btn-primary svg, .btn-store svg, .nav-cta svg { flex-shrink: 0; }
-    .btn-store[hidden] { display: none !important; }
-    .btn-store.is-soon {
-      background: rgba(15, 29, 48, 0.58);
-      border: 1.5px dashed rgba(148, 163, 184, 0.45);
-      color: var(--muted);
-      box-shadow: none;
-      cursor: default;
-    }
-    .btn-store.is-soon:hover {
-      transform: none;
-      border-color: rgba(148, 163, 184, 0.6);
-      box-shadow: none;
+    [hidden], .btn-store[hidden], svg[hidden] { display: none !important; }
+    .lang-btn:focus-visible,
+    .lang-select:focus-visible,
+    .nav-author-link:focus-visible,
+    .nav-cta:focus-visible,
+    .btn-primary:focus-visible,
+    .btn-store:focus-visible,
+    .btn-secondary:focus-visible,
+    .verify-inline:focus-visible,
+    .feat-link:focus-visible,
+    .paper-sheet-btn:focus-visible,
+    .phone-frame-btn:focus-visible,
+    .author-link:focus-visible,
+    .lightbox-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .verify-inline {
@@ -767,7 +760,7 @@
     }
     .author-groups {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 20px;
       margin-top: 26px;
     }
@@ -779,6 +772,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
     }
     .author-group h4 {
       font-size: 13.5px;
@@ -797,6 +791,11 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       transition: all 0.16s ease;
+      min-width: 0;
+    }
+    .author-link > div {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .author-link:hover {
       border-color: var(--accent);
@@ -890,6 +889,18 @@
       line-height: 1;
       cursor: pointer;
     }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .brand img { width: 32px; height: 32px; border-radius: 8px; }
+      .brand span { font-size: 17.5px; }
+      .lang-select { padding: 7px 11px; font-size: 13px; max-width: 160px; }
+      .nav-author-link { display: none; }
+      .nav-cta { padding: 7px 11px; font-size: 12px; white-space: normal; text-align: center; line-height: 1.2; max-width: 100%; }
+      .story-grid, .features-grid, .author-groups { grid-template-columns: 1fr; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .cta-row .btn-primary, .cta-row .btn-secondary, .cta-row .btn-store { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -901,12 +912,12 @@
       </a>
       <div class="nav-actions">
         <a href="#autor" class="nav-author-link" id="navAuthorLink">Sobre el autor</a>
-        <div class="lang-bar" id="langBar" aria-label="Selector de idioma"></div>
-        <select class="lang-select" id="langSelect" aria-label="Language"></select>
-        <a href="#descargar" id="navDownloadBtn" class="nav-cta">
-          <svg id="navAppleIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
-          <svg id="navMsIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;"><path d="M2 2h9.5v9.5H2V2zm10.5 0H22v9.5h-9.5V2zM2 12.5h9.5V22H2v-9.5zm10.5 0H22V22h-9.5v-9.5z"/></svg>
-          <svg id="navPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;"><path d="M3.6 2.2c-.4.4-.6 1-.6 1.8v16c0 .8.2 1.4.6 1.8l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zM15.5 15 12.5 12 3.6 20.9c.3.4.9.4 1.6 0L15.5 15zm0-6L5.2 3.1c-.7-.4-1.3-.4-1.6 0L12.5 12l3-3z"/></svg>
+        <div class="lang-bar" id="langBar" role="group" aria-label="Selector de idioma"></div>
+        <select class="lang-select" id="langSelect" aria-label="Selector de idioma"></select>
+        <a href="https://apps.apple.com/app/id6837215636" id="navDownloadBtn" class="nav-cta" target="_blank" rel="noopener">
+          <svg id="navAppleIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+          <svg id="navMsIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M2 2h9.5v9.5H2V2zm10.5 0H22v9.5h-9.5V2zM2 12.5h9.5V22H2v-9.5zm10.5 0H22V22h-9.5v-9.5z"/></svg>
+          <svg id="navPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M3.6 2.2c-.4.4-.6 1-.6 1.8v16c0 .8.2 1.4.6 1.8l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zM15.5 15 12.5 12 3.6 20.9c.3.4.9.4 1.6 0L15.5 15zm0-6L5.2 3.1c-.7-.4-1.3-.4-1.6 0L12.5 12l3-3z"/></svg>
           <span id="navDownloadLabel"></span>
         </a>
       </div>
@@ -920,10 +931,16 @@
         <h1 data-i18n="heroTitle"></h1>
         <p class="hero-sub" data-i18n="heroSub"></p>
 
-        <div class="cta-row">
-          <a href="#descargar" id="heroDownloadBtn" class="btn-primary">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+        <div class="cta-row" id="heroCtaRow">
+          <a href="https://apps.apple.com/app/id6837215636" id="heroDownloadBtn" class="btn-primary" target="_blank" rel="noopener">
+            <svg id="heroAppleIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+            <svg id="heroMsIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M2 2h9.5v9.5H2V2zm10.5 0H22v9.5h-9.5V2zM2 12.5h9.5V22H2v-9.5zm10.5 0H22V22h-9.5v-9.5z"/></svg>
+            <svg id="heroPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M3.6 2.2c-.4.4-.6 1-.6 1.8v16c0 .8.2 1.4.6 1.8l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zM15.5 15 12.5 12 3.6 20.9c.3.4.9.4 1.6 0L15.5 15zm0-6L5.2 3.1c-.7-.4-1.3-.4-1.6 0L12.5 12l3-3z"/></svg>
             <span id="heroDownloadLabel"></span>
+          </a>
+          <a href="https://apps.apple.com/app/id6837215636" id="heroAppStoreBtn" class="btn-store" target="_blank" rel="noopener" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+            <span id="heroAppStoreLabel"></span>
           </a>
           <a href="https://apps.microsoft.com/detail/9N1SMN9F7G7W" id="heroMsStoreBtn" class="btn-store" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.2" height="9.2" fill="#f25022"/><rect x="12.8" y="2" width="9.2" height="9.2" fill="#7fba00"/><rect x="2" y="12.8" width="9.2" height="9.2" fill="#00a4ef"/><rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#ffb900"/></svg>
@@ -1044,14 +1061,20 @@
         <div class="model-banner" id="descargar">
           <span class="story-tag" data-i18n="modelTag"></span>
           <div class="price-pills">
-            <span class="price-chip">iPhone · iPad · Mac · Windows 10/11 · Family Sharing</span>
+            <span class="price-chip" data-i18n="platformsChip">iPhone · iPad · Mac · Android · Windows 10/11</span>
           </div>
           <h3 data-i18n="modelTitle"></h3>
           <p data-i18n="modelBody"></p>
-          <div class="cta-row" style="margin-bottom:0;">
-            <a href="#descargar" id="bottomDownloadBtn" class="btn-primary">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+          <div class="cta-row" id="bottomCtaRow" style="margin-bottom:0;">
+            <a href="https://apps.apple.com/app/id6837215636" id="bottomDownloadBtn" class="btn-primary" target="_blank" rel="noopener">
+              <svg id="bottomAppleIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+              <svg id="bottomMsIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M2 2h9.5v9.5H2V2zm10.5 0H22v9.5h-9.5V2zM2 12.5h9.5V22H2v-9.5zm10.5 0H22V22h-9.5v-9.5z"/></svg>
+              <svg id="bottomPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M3.6 2.2c-.4.4-.6 1-.6 1.8v16c0 .8.2 1.4.6 1.8l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zM15.5 15 12.5 12 3.6 20.9c.3.4.9.4 1.6 0L15.5 15zm0-6L5.2 3.1c-.7-.4-1.3-.4-1.6 0L12.5 12l3-3z"/></svg>
               <span id="bottomDownloadLabel"></span>
+            </a>
+            <a href="https://apps.apple.com/app/id6837215636" id="bottomAppStoreBtn" class="btn-store" target="_blank" rel="noopener" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+              <span id="bottomAppStoreLabel"></span>
             </a>
             <a href="https://apps.microsoft.com/detail/9N1SMN9F7G7W" id="bottomMsStoreBtn" class="btn-store" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.2" height="9.2" fill="#f25022"/><rect x="12.8" y="2" width="9.2" height="9.2" fill="#7fba00"/><rect x="2" y="12.8" width="9.2" height="9.2" fill="#00a4ef"/><rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#ffb900"/></svg>
@@ -1126,8 +1149,8 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="i18n_10lang.js?v=20261202live"></script>
-  <script src="faq_10lang.js?v=20261202live"></script>
+  <script src="i18n_10lang.js?v=20261225v101"></script>
+  <script src="faq_10lang.js?v=20261225v101"></script>
   <script>
     (function () {
       // URLs públicas oficiales de tiendas (5/5 plataformas activas: App Store, Google Play y Microsoft Store):
@@ -1135,23 +1158,15 @@
       const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9N1SMN9F7G7W";
       const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=es.icua.sintemed";
       const ua = (navigator && navigator.userAgent) || "";
-      const isWindowsVisitor = /\bWin/i.test(ua);
       const isAndroidVisitor = /\bAndroid/i.test(ua);
+      const isWindowsVisitor = !isAndroidVisitor && /\bWin/i.test(ua);
+      const primaryStore = isAndroidVisitor ? "play" : (isWindowsVisitor ? "ms" : "apple");
 
       const langs = ["es", "en", "fr", "de", "it", "pt", "bg", "ru", "ro", "uk"];
       const bar = document.getElementById("langBar");
       const select = document.getElementById("langSelect");
       const vid = document.getElementById("promoVideo");
       const fallback = document.getElementById("promoFallbackImg");
-
-      function buildDownloadHref(dict) {
-        if (APP_STORE_URL && APP_STORE_URL.trim().length > 0) {
-          return APP_STORE_URL.trim();
-        }
-        const subj = encodeURIComponent(dict.ctaMailSubject || "SinteMed App Store");
-        const body = encodeURIComponent(dict.ctaMailBody || "");
-        return "mailto:contacto@sintemed.app?subject=" + subj + "&body=" + body;
-      }
 
       function updateVideoSource(code) {
         const preferred = "media/sintemed_promo_" + code + ".mp4";
@@ -1178,6 +1193,14 @@
         tryNext();
       }
 
+      function toggleIcon(id, visible) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (visible) el.removeAttribute("hidden");
+        else el.setAttribute("hidden", "");
+        el.style.display = visible ? "inline-block" : "none";
+      }
+
       function applyLang(code) {
         const dict = window.SINTEMED_I18N[code] || window.SINTEMED_I18N.es;
         document.documentElement.lang = code;
@@ -1187,86 +1210,82 @@
           if (dict[key]) el.textContent = dict[key];
         });
 
-        const isLive = Boolean(APP_STORE_URL && APP_STORE_URL.trim().length > 0);
-        const isMsLive = Boolean(MICROSOFT_STORE_URL && MICROSOFT_STORE_URL.trim().length > 0);
-        const isPlayLive = Boolean(GOOGLE_PLAY_URL && GOOGLE_PLAY_URL.trim().length > 0);
-        const ctaHref = buildDownloadHref(dict);
-        const mainLabel = isLive ? dict.ctaDownloadLive : dict.ctaDownloadPrelaunch;
-
-        const usePlayInNav = isAndroidVisitor && isPlayLive;
-        const useMsInNav = !usePlayInNav && isWindowsVisitor && isMsLive;
-        const navLabel = usePlayInNav
-          ? (dict.ctaPlayStoreLive || "Google Play")
-          : useMsInNav
-            ? (dict.navCtaMsLive || dict.navCtaLive)
-            : (isLive ? dict.navCtaLive : dict.navCtaPrelaunch);
-        const navHref = usePlayInNav
-          ? GOOGLE_PLAY_URL.trim()
-          : (useMsInNav ? MICROSOFT_STORE_URL.trim() : ctaHref);
-
-        document.getElementById("navDownloadLabel").textContent = navLabel;
-        document.getElementById("navAppleIcon").style.display = (!useMsInNav && !usePlayInNav) ? "inline-block" : "none";
-        document.getElementById("navMsIcon").style.display = useMsInNav ? "inline-block" : "none";
-        document.getElementById("navPlayIcon").style.display = usePlayInNav ? "inline-block" : "none";
-        document.getElementById("heroDownloadLabel").textContent = mainLabel;
-        document.getElementById("bottomDownloadLabel").textContent = mainLabel;
-
-        const navEl = document.getElementById("navDownloadBtn");
-        navEl.href = navHref;
-        if (isLive || useMsInNav || usePlayInNav) {
-          navEl.target = "_blank";
-          navEl.rel = "noopener";
-        } else {
-          navEl.removeAttribute("target");
-          navEl.removeAttribute("rel");
+        if (dict.langBarAria) {
+          bar.setAttribute("aria-label", dict.langBarAria);
+          select.setAttribute("aria-label", dict.langBarAria);
         }
+        const lb = document.getElementById("imgLightbox");
+        const lbClose = document.getElementById("lightboxClose");
+        if (lb && dict.lightboxAria) lb.setAttribute("aria-label", dict.lightboxAria);
+        if (lbClose && dict.lightboxCloseAria) lbClose.setAttribute("aria-label", dict.lightboxCloseAria);
+        if (fallback && dict.s4Title) fallback.setAttribute("alt", "SinteMed — " + dict.s4Title);
+        document.querySelectorAll("#story .story-card img").forEach((img, idx) => {
+          const altKey = "s" + (idx + 1) + "Title";
+          if (dict[altKey]) img.setAttribute("alt", dict[altKey]);
+        });
 
-        ["heroDownloadBtn", "bottomDownloadBtn"].forEach((id) => {
-          const el = document.getElementById(id);
-          el.href = ctaHref;
-          if (isLive) {
-            el.target = "_blank";
-            el.rel = "noopener";
-          } else {
-            el.removeAttribute("target");
-            el.removeAttribute("rel");
+        const appleUrl = APP_STORE_URL.trim();
+        const msUrl = MICROSOFT_STORE_URL.trim();
+        const playUrl = GOOGLE_PLAY_URL.trim();
+
+        const appleHeroLabel = dict.ctaDownloadLive || "App Store";
+        const appleNavLabel = dict.navCtaLive || appleHeroLabel;
+        const msHeroLabel = dict.ctaMsStoreLive || "Microsoft Store";
+        const msNavLabel = dict.navCtaMsLive || msHeroLabel;
+        const playLabel = dict.ctaPlayStoreLive || "Google Play";
+
+        const appleAria = dict.ctaAppStoreAria || appleHeroLabel;
+        const msAria = dict.ctaMsStoreAria || msHeroLabel;
+        const playAria = dict.ctaPlayStoreAria || playLabel;
+
+        const primaryHref = primaryStore === "play" ? playUrl : (primaryStore === "ms" ? msUrl : appleUrl);
+        const primaryNavLabel = primaryStore === "play" ? playLabel : (primaryStore === "ms" ? msNavLabel : appleNavLabel);
+        const primaryCtaLabel = primaryStore === "play" ? playLabel : (primaryStore === "ms" ? msHeroLabel : appleHeroLabel);
+        const primaryAria = primaryStore === "play" ? playAria : (primaryStore === "ms" ? msAria : appleAria);
+
+        document.getElementById("navDownloadLabel").textContent = primaryNavLabel;
+        document.getElementById("heroDownloadLabel").textContent = primaryCtaLabel;
+        document.getElementById("bottomDownloadLabel").textContent = primaryCtaLabel;
+
+        ["nav", "hero", "bottom"].forEach((prefix) => {
+          toggleIcon(prefix + "AppleIcon", primaryStore === "apple");
+          toggleIcon(prefix + "MsIcon", primaryStore === "ms");
+          toggleIcon(prefix + "PlayIcon", primaryStore === "play");
+          const btnEl = document.getElementById(prefix + "DownloadBtn");
+          if (btnEl) {
+            btnEl.href = primaryHref;
+            btnEl.target = "_blank";
+            btnEl.rel = "noopener";
+            btnEl.setAttribute("aria-label", primaryAria);
           }
         });
 
-        ["heroMsStoreBtn", "bottomMsStoreBtn"].forEach((id) => {
-          const el = document.getElementById(id);
-          el.hidden = !isMsLive;
-          if (isMsLive) el.href = MICROSOFT_STORE_URL.trim();
-        });
-        document.getElementById("heroMsStoreLabel").textContent = dict.ctaMsStoreLive || "Microsoft Store";
-        document.getElementById("bottomMsStoreLabel").textContent = dict.ctaMsStoreLive || "Microsoft Store";
-
-        const playLabel = isPlayLive
-          ? (dict.ctaPlayStoreLive || "Google Play")
-          : (dict.ctaPlayStoreSoon || "Próximamente en Google Play");
-        ["heroPlayStoreBtn", "bottomPlayStoreBtn"].forEach((id) => {
-          const el = document.getElementById(id);
-          el.hidden = false;
-          el.classList.toggle("is-soon", !isPlayLive);
-          if (isPlayLive) {
-            el.href = GOOGLE_PLAY_URL.trim();
+        // Secondary store buttons in Hero and Footer: always display the other two stores without duplicating the primary button
+        [
+          { ids: ["heroAppStoreBtn", "bottomAppStoreBtn"], labelIds: ["heroAppStoreLabel", "bottomAppStoreLabel"], store: "apple", url: appleUrl, label: appleHeroLabel, aria: appleAria },
+          { ids: ["heroMsStoreBtn", "bottomMsStoreBtn"], labelIds: ["heroMsStoreLabel", "bottomMsStoreLabel"], store: "ms", url: msUrl, label: msHeroLabel, aria: msAria },
+          { ids: ["heroPlayStoreBtn", "bottomPlayStoreBtn"], labelIds: ["heroPlayStoreLabel", "bottomPlayStoreLabel"], store: "play", url: playUrl, label: playLabel, aria: playAria },
+        ].forEach((cfg) => {
+          cfg.labelIds.forEach((lid) => {
+            const lEl = document.getElementById(lid);
+            if (lEl) lEl.textContent = cfg.label;
+          });
+          cfg.ids.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.hidden = primaryStore === cfg.store;
+            el.href = cfg.url;
             el.target = "_blank";
             el.rel = "noopener";
+            el.setAttribute("aria-label", cfg.aria);
             el.removeAttribute("aria-disabled");
-            el.onclick = null;
-          } else {
-            el.removeAttribute("href");
-            el.removeAttribute("target");
-            el.removeAttribute("rel");
-            el.setAttribute("aria-disabled", "true");
-            el.onclick = (ev) => ev.preventDefault();
-          }
+          });
         });
-        document.getElementById("heroPlayStoreLabel").textContent = playLabel;
-        document.getElementById("bottomPlayStoreLabel").textContent = playLabel;
 
         document.querySelectorAll(".lang-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.lang === code);
+          const isAct = b.dataset.lang === code;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
         });
         if (select.value !== code) select.value = code;
 
@@ -1691,9 +1710,11 @@
       langs.forEach((code) => {
         const info = window.SINTEMED_I18N[code];
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "lang-btn";
         btn.dataset.lang = code;
         btn.title = info.langName;
+        btn.setAttribute("aria-label", info.langName);
         btn.textContent = code.toUpperCase();
         btn.onclick = () => applyLang(code);
         bar.appendChild(btn);

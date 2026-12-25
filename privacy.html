@@ -45,6 +45,7 @@
       border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .lang-pill.active { background: #1560a8; border-color: var(--link); color: #fff; }
+    .lang-pill:focus-visible, .back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     h1 { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.22; margin: 0 0 8px; }
     h2 { font-size: 20px; color: var(--link); margin: 28px 0 10px; }
     a { color: var(--link); }
@@ -103,14 +104,14 @@
       es: {
         back: "← Volver a SinteMed",
         title: "SinteMed — Política de Privacidad y Verificación Técnica",
-        updated: "Última actualización: 22 de noviembre de 2026",
+        updated: "Última actualización: 25 de diciembre de 2026",
         hController: "1. Responsable y contacto",
         pController: "Responsable del proyecto: Dr. Fernando Gómez Sancha (proyecto personal e independiente · Madrid, España). Contacto de privacidad y soporte: contacto@sintemed.app.",
         hVerify: "2. Cómo comprobar tú mismo el almacenamiento local cifrado",
         verify: [
           "Prueba en Modo Avión de principio a fin: activa el Modo Avión antes de abrir SinteMed. Podrás crear perfiles, escanear informes, ejecutar OCR, copiar apartados de conclusión (con el original siempre detrás) y generar el PDF completo sin conexión.",
-          "Etiqueta de privacidad del App Store («No se recopilan datos»): el manifiesto PrivacyInfo.xcprivacy declara NSPrivacyCollectedDataTypes = [] y NSPrivacyTracking = false, sin SDKs de terceros ni analítica.",
-          "Sin cuentas ni permiso de cliente de Internet en Mac: la aplicación no pide correo ni registro, y en macOS no solicita el permiso com.apple.security.network.client."
+          "Etiquetas oficiales de privacidad («No se recopilan datos»): en Apple App Store, PrivacyInfo.xcprivacy declara NSPrivacyCollectedDataTypes = [] y NSPrivacyTracking = false; en Google Play (Seguridad de los datos), Android declara cero datos recopilados o compartidos y android:allowBackup=\"false\"; sin SDKs de terceros, publicidad ni analítica en ninguna plataforma.",
+          "Sin cuentas y uso de red limitado estrictamente a tiendas oficiales y QR local: no existe registro ni cuenta en la nube; en macOS la app aislada no solicita com.apple.security.network.client; en Android (AndroidManifest.xml, con usesCleartextTraffic=\"false\"), los permisos INTERNET y ACCESS_NETWORK_STATE se usan exclusivamente para verificar o desbloquear el pago único mediante Google Play Billing y para el servidor HTTP efímero en la red local de la consulta si abres la transferencia por QR Wi‑Fi; del mismo modo, Apple StoreKit 2 y Microsoft Store solo conectan con la tienda oficial al comprar o restaurar el desbloqueo, sin enviar jamás datos personales ni clínicos."
         ],
         hCollection: "3. Cero recopilación remota, canales de entrega y finalidad documental",
         collection: [
@@ -121,7 +122,7 @@
         hRetention: "4. Conservación y borrado inmediato (incluidos archivos temporales)",
         retention: [
           "Plazo de conservación bajo tu control exclusivo: todos los perfiles, visitas e informes permanecen únicamente en la bóveda local cifrada de tu dispositivo mientras tú decidas conservarlos.",
-          "Borrado selectivo o total en cualquier momento: puedes eliminar un informe, una visita o un perfil individual, o pulsar «Ajustes y Copia → Borrar todos mis datos» para destruir al instante la bóveda cifrada, los adjuntos, los archivos temporales y la clave del Llavero (en iOS/iPadOS desinstalar la app también elimina su contenedor; en macOS usa primero «Borrar todos mis datos» antes de desinstalar)."
+          "Borrado selectivo o total en cualquier momento: puedes eliminar un informe, una visita o un perfil individual, o pulsar «Ajustes y Copia → Borrar todos mis datos» para destruir al instante la bóveda cifrada, los adjuntos, los archivos temporales y la clave local (en iOS, iPadOS y Android desinstalar la app también elimina su contenedor; en macOS y Windows usa primero «Borrar todos mis datos» antes de desinstalar)."
         ],
         hRights: "5. Derechos de protección de datos (RGPD arts. 15–22 / LOPDGDD)",
         rights: [
@@ -130,21 +131,21 @@
         ],
         hTech: "6. Arquitectura criptográfica local",
         tech: [
-          "Bóveda local cifrada con AES-256-GCM (Apple CryptoKit) y clave maestra de 256 bits en el Llavero físico del dispositivo (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, excluida de copias en la nube).",
-          "Copias .mivisita cifradas en flujo con contraseña del usuario (MVBK3: PBKDF2-HMAC-SHA256 con 600 000 iteraciones y AES-256-GCM); protección opcional del PDF con AES-128 estándar; compras integradas gestionadas por Apple StoreKit 2."
+          "Bóveda local cifrada con AES-256-GCM y clave maestra de 256 bits protegida en el propio equipo: Apple CryptoKit y Llavero local (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) en iOS, iPadOS y macOS; AndroidKeyStore en Android; y Windows DPAPI (CryptProtectData) en Windows 10/11, excluida siempre de copias en la nube.",
+          "Copias multiplataforma .mivisita cifradas en flujo con contraseña del usuario (MVBK3: PBKDF2-HMAC-SHA256 con 600 000 iteraciones y AES-256-GCM); protección opcional del PDF con AES-128 estándar; compras integradas gestionadas exclusivamente por Apple StoreKit 2, Google Play Billing y Microsoft Store."
         ]
       },
       en: {
         back: "← Back to SinteMed",
         title: "SinteMed — Privacy Policy & Technical Verification",
-        updated: "Last updated: November 22, 2026",
+        updated: "Last updated: December 25, 2026",
         hController: "1. Controller & Contact",
         pController: "Project owner & controller: Dr. Fernando Gómez Sancha (independent personal project · Madrid, Spain). Privacy & support contact: contacto@sintemed.app.",
         hVerify: "2. How to Verify Encrypted On-Device Storage Yourself",
         verify: [
           "Airplane Mode end-to-end test: enable Airplane Mode before opening SinteMed. Creating profiles, scanning paper reports, running OCR, copying labeled conclusion sections (with originals behind), and generating your A4 PDF all work 100% offline.",
-          "App Store Privacy Nutrition Label (“Data Not Collected”): PrivacyInfo.xcprivacy declares NSPrivacyCollectedDataTypes = [] and NSPrivacyTracking = false, with zero analytics or third-party SDKs.",
-          "Zero accounts & sandboxed macOS entitlements: no sign-up or cloud account exists, and the macOS binary does not request outbound Internet client permission (com.apple.security.network.client)."
+          "Official store privacy disclosures (“Data Not Collected”): on Apple App Store, PrivacyInfo.xcprivacy declares NSPrivacyCollectedDataTypes = [] and NSPrivacyTracking = false; on Google Play Data Safety, Android declares zero data collected or shared and android:allowBackup=\"false\"; zero analytics, ads, or third-party tracking SDKs exist on any platform.",
+          "Zero accounts & strictly scoped network permissions: no sign-up or cloud account exists; on macOS the sandboxed app does not request com.apple.security.network.client; on Android (AndroidManifest.xml, with usesCleartextTraffic=\"false\"), INTERNET and ACCESS_NETWORK_STATE are declared strictly for official Google Play Billing one-time unlock verification and for the optional ephemeral local LAN HTTP socket when you explicitly open the in-clinic Wi-Fi QR transfer; likewise, Apple StoreKit 2 and Microsoft Store connect solely to the official app store when purchasing or restoring the unlock—never transmitting personal or clinical data."
         ],
         hCollection: "3. Zero Remote Collection, Sharing Channels & Non-Medical Scope",
         collection: [
@@ -155,7 +156,7 @@
         hRetention: "4. Data Retention & Instant Deletion (Including Temporary Files)",
         retention: [
           "Solely user-controlled retention: all profiles, visits, and reports remain exclusively inside your device’s encrypted vault for as long as you choose to keep them.",
-          "Selective or complete erasure anytime: delete individual reports, visits, or profiles, or use “Settings & Backup → Erase all my data” to wipe the encrypted vault, attachments, temporary files, and Keychain key immediately (on iOS/iPadOS uninstalling removes the app container; on macOS run “Erase all my data” before removing the app)."
+          "Selective or complete erasure anytime: delete individual reports, visits, or profiles, or use “Settings & Backup → Erase all my data” to wipe the encrypted vault, attachments, temporary files, and local master key immediately (on iOS, iPadOS, and Android uninstalling also removes the isolated app container; on macOS and Windows run “Erase all my data” before removing the app)."
         ],
         hRights: "5. Your Data Protection Rights (GDPR Arts. 15–22)",
         rights: [
@@ -164,21 +165,21 @@
         ],
         hTech: "6. Local Cryptographic Architecture",
         tech: [
-          "Encrypted at rest with AES-256-GCM (Apple CryptoKit) using a 256-bit master key in the local Apple Keychain (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, excluded from cloud backups).",
-          "Streamed password-encrypted .mivisita backups (MVBK3: 600,000 PBKDF2-HMAC-SHA256 iterations + AES-256-GCM), optional AES-128 PDF password protection, and Apple StoreKit 2 purchases."
+          "Encrypted at rest with AES-256-GCM using a device-bound 256-bit master key: Apple CryptoKit & local Keychain (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) on iOS, iPadOS, and macOS; AndroidKeyStore on Android; and Windows DPAPI (CryptProtectData) on Windows 10/11—always excluded from cloud backups.",
+          "Cross-platform streamed password-encrypted .mivisita backups (MVBK3: 600,000 PBKDF2-HMAC-SHA256 iterations + AES-256-GCM), optional AES-128 PDF password protection, and official store billing via Apple StoreKit 2, Google Play Billing, and Microsoft Store."
         ]
       },
       fr: {
         back: "← Retour à SinteMed",
         title: "SinteMed — Politique de confidentialité et vérification technique",
-        updated: "Dernière mise à jour : 22 novembre 2026",
+        updated: "Dernière mise à jour : 25 décembre 2026",
         hController: "1. Responsable et contact",
         pController: "Responsable du projet : Dr Fernando Gómez Sancha (projet personnel indépendant · Madrid, Espagne). Contact confidentialité et assistance : contacto@sintemed.app.",
         hVerify: "2. Comment vérifier le stockage local chiffré sur votre appareil",
         verify: [
           "Test complet en Mode Avion : créez des profils, numérisez des comptes rendus, lancez l’OCR, copiez les rubriques de conclusion (avec l’original derrière) et générez le PDF A4 entièrement hors ligne.",
-          "Étiquette de confidentialité App Store (« Aucune donnée collectée ») : PrivacyInfo.xcprivacy déclare NSPrivacyCollectedDataTypes = [] et NSPrivacyTracking = false, sans SDK tiers.",
-          "Sans compte ni client Internet sortant sur Mac : aucune inscription requise et absence de l’autorisation com.apple.security.network.client sur macOS."
+          "Étiquettes officielles de confidentialité (« Aucune donnée collectée ») : sur l’App Store, PrivacyInfo.xcprivacy déclare NSPrivacyCollectedDataTypes = [] et NSPrivacyTracking = false ; sur Google Play (Sécurité des données), Android déclare zéro donnée collectée ou partagée et android:allowBackup=\"false\", sans SDK tiers ni suivi.",
+          "Sans compte et permissions réseau strictement limitées aux boutiques officielles et au QR local : sur macOS, l’application ne demande pas com.apple.security.network.client ; sur Android (AndroidManifest.xml, usesCleartextTraffic=\"false\"), INTERNET et ACCESS_NETWORK_STATE servent uniquement à vérifier l’achat unique via Google Play Billing et au serveur HTTP local éphémère lors d’un transfert QR Wi‑Fi au cabinet ; de même, Apple StoreKit 2 et Microsoft Store ne contactent la boutique officielle que pour l’achat ou la restauration, sans jamais transmettre de données personnelles ou médicales."
         ],
         hCollection: "3. Zéro collecte distante, voies de partage et finalité documentaire",
         collection: [
@@ -189,7 +190,7 @@
         hRetention: "4. Conservation et suppression immédiate (fichiers temporaires inclus)",
         retention: [
           "Conservation sous votre seul contrôle : vos données restent uniquement dans le coffre chiffré local de votre appareil tant que vous décidez de les conserver.",
-          "Suppression sélective ou totale : supprimez un document, une visite ou un profil, ou utilisez « Réglages et sauvegarde → Effacer toutes mes données » pour détruire immédiatement le coffre chiffré, les pièces jointes, les fichiers temporaires et la clé du Trousseau (sur macOS, exécutez « Effacer toutes mes données » avant de désinstaller l’application)."
+          "Suppression sélective ou totale : supprimez un document, une visite ou un profil, ou utilisez « Réglages et sauvegarde → Effacer toutes mes données » pour détruire immédiatement le coffre chiffré, les pièces jointes, les fichiers temporaires et la clé locale (sur iOS, iPadOS et Android la désinstallation supprime le conteneur isolé ; sur macOS et Windows, exécutez « Effacer toutes mes données » avant de désinstaller l’application)."
         ],
         hRights: "5. Vos droits (RGPD art. 15–22)",
         rights: [
@@ -198,21 +199,21 @@
         ],
         hTech: "6. Architecture cryptographique locale",
         tech: [
-          "Chiffrement local AES-256-GCM (Apple CryptoKit) avec clé de 256 bits dans le Trousseau local (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, exclue d’iCloud).",
-          "Sauvegardes .mivisita chiffrées par mot de passe (MVBK3 : PBKDF2-HMAC-SHA256 à 600 000 itérations + AES-256-GCM), protection PDF AES-128 facultative et achats via Apple StoreKit 2."
+          "Chiffrement local AES-256-GCM avec clé de 256 bits liée à l’appareil : Apple CryptoKit et Trousseau local (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) sur iOS, iPadOS et macOS ; AndroidKeyStore sur Android ; Windows DPAPI (CryptProtectData) sur Windows 10/11 — toujours exclue du cloud.",
+          "Sauvegardes multiplateformes .mivisita chiffrées par mot de passe (MVBK3 : PBKDF2-HMAC-SHA256 à 600 000 itérations + AES-256-GCM), protection PDF AES-128 facultative et achats gérés par Apple StoreKit 2, Google Play Billing et Microsoft Store."
         ]
       },
       de: {
         back: "← Zurück zu SinteMed",
         title: "SinteMed — Datenschutzerklärung & Technische Überprüfung",
-        updated: "Stand: 22. November 2026",
+        updated: "Stand: 25. Dezember 2026",
         hController: "1. Verantwortlicher und Kontakt",
         pController: "Projektverantwortlicher: Dr. Fernando Gómez Sancha (unabhängiges persönliches Projekt · Madrid, Spanien). Datenschutz- und Supportkontakt: contacto@sintemed.app.",
         hVerify: "2. So prüfen Sie die lokale Verschlüsselung auf Ihrem Gerät selbst",
         verify: [
           "Flugmodus-Test von Anfang bis Ende: Profile anlegen, Befunde scannen, OCR ausführen, Schlussfolgerungsabschnitte übernehmen (mit Original dahinter) und das A4-PDF erzeugen funktioniert vollständig offline.",
-          "App-Store-Datenschutzkennzeichnung („Keine Daten erfasst“): PrivacyInfo.xcprivacy deklariert NSPrivacyCollectedDataTypes = [] und NSPrivacyTracking = false, ohne Drittanbieter-SDKs.",
-          "Kein Benutzerkonto und keine ausgehende Internetberechtigung auf dem Mac (kein com.apple.security.network.client)."
+          "Offizielle Datenschutzangaben („Keine Daten erfasst“): Im Apple App Store deklariert PrivacyInfo.xcprivacy NSPrivacyCollectedDataTypes = [] und NSPrivacyTracking = false; bei Google Play (Datensicherheit) deklariert Android null erhobene oder geteilte Daten sowie android:allowBackup=\"false\", ohne Drittanbieter-SDKs.",
+          "Kein Benutzerkonto und streng begrenzte Netzwerkberechtigungen: Unter macOS fordert die App kein com.apple.security.network.client an; unter Android (AndroidManifest.xml, usesCleartextTraffic=\"false\") dienen INTERNET und ACCESS_NETWORK_STATE ausschließlich der Einmalkauf-Prüfung über Google Play Billing sowie dem kurzlebigen lokalen WLAN-HTTP-Server bei einer Praxis-QR-Übertragung; ebenso verbinden sich Apple StoreKit 2 und der Microsoft Store ausschließlich beim Kauf oder Wiederherstellen mit dem offiziellen Store – niemals werden persönliche oder medizinische Daten übertragen."
         ],
         hCollection: "3. Keine Datenerhebung, Weitergabewege & dokumentarischer Zweck",
         collection: [
@@ -223,7 +224,7 @@
         hRetention: "4. Speicherdauer und sofortige Löschung (inkl. temporäre Dateien)",
         retention: [
           "Speicherung allein unter Ihrer Kontrolle: Alle Daten verbleiben ausschließlich verschlüsselt auf Ihrem Gerät, solange Sie sie aufbewahren.",
-          "Jederzeitige Löschung: Einzelne Befunde, Termine oder Profile löschen oder über „Einstellungen & Sicherung → Alle meine Daten löschen“ den verschlüsselten Tresor, Anhänge, temporäre Dateien und den Schlüsselbund-Schlüssel sofort vernichten (unter macOS bitte vor dem Entfernen der App „Alle meine Daten löschen“ ausführen)."
+          "Jederzeitige Löschung: Einzelne Befunde, Termine oder Profile löschen oder über „Einstellungen & Sicherung → Alle meine Daten löschen“ den verschlüsselten Tresor, Anhänge, temporäre Dateien und den lokalen Schlüssel sofort vernichten (unter iOS, iPadOS und Android entfernt die Deinstallation den App-Container; unter macOS und Windows bitte vor dem Entfernen der App „Alle meine Daten löschen“ ausführen)."
         ],
         hRights: "5. Ihre Datenschutzrechte (DSGVO Art. 15–22)",
         rights: [
@@ -232,21 +233,21 @@
         ],
         hTech: "6. Lokale Verschlüsselungsarchitektur",
         tech: [
-          "Lokale AES-256-GCM-Verschlüsselung (Apple CryptoKit) mit 256-Bit-Schlüssel im lokalen Schlüsselbund (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, ohne Cloud-Backup).",
-          "Passwortgeschützte .mivisita-Sicherungen (MVBK3: PBKDF2-HMAC-SHA256 mit 600.000 Iterationen + AES-256-GCM), optionaler AES-128-PDF-Schutz und In-App-Käufe über Apple StoreKit 2."
+          "Lokale AES-256-GCM-Verschlüsselung mit gerätegebundenem 256-Bit-Schlüssel: Apple CryptoKit & lokaler Schlüsselbund (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) unter iOS, iPadOS und macOS; AndroidKeyStore unter Android; sowie Windows DPAPI (CryptProtectData) unter Windows 10/11 – ohne Cloud-Backup.",
+          "Plattformübergreifende passwortgeschützte .mivisita-Sicherungen (MVBK3: PBKDF2-HMAC-SHA256 mit 600.000 Iterationen + AES-256-GCM), optionaler AES-128-PDF-Schutz und Einmalkäufe über Apple StoreKit 2, Google Play Billing und Microsoft Store."
         ]
       },
       it: {
         back: "← Torna a SinteMed",
         title: "SinteMed — Informativa sulla Privacy e Verifica Tecnica",
-        updated: "Ultimo aggiornamento: 22 novembre 2026",
+        updated: "Ultimo aggiornamento: 25 dicembre 2026",
         hController: "1. Titolare e contatti",
         pController: "Titolare del progetto: Dott. Fernando Gómez Sancha (progetto personale indipendente · Madrid, Spagna). Contatto privacy e supporto: contacto@sintemed.app.",
         hVerify: "2. Come verificare di persona l’archiviazione locale cifrata",
         verify: [
           "Prova in Modalità Aereo dall’inizio alla fine: creazione profili, scansione referti, OCR, copia delle sezioni di conclusione (con l’originale dietro) e generazione del PDF A4 funzionano interamente offline.",
-          "Etichetta sulla privacy dell’App Store («Dati non raccolti»): PrivacyInfo.xcprivacy dichiara NSPrivacyCollectedDataTypes = [] e NSPrivacyTracking = false, senza SDK di terze parti.",
-          "Nessun account e nessun permesso di rete in uscita su Mac (assenza di com.apple.security.network.client)."
+          "Dichiarazioni ufficiali sulla privacy («Dati non raccolti»): su Apple App Store, PrivacyInfo.xcprivacy dichiara NSPrivacyCollectedDataTypes = [] e NSPrivacyTracking = false; su Google Play (Sicurezza dei dati), Android dichiara zero dati raccolti o condivisi e android:allowBackup=\"false\", senza SDK di terze parti.",
+          "Nessun account e permessi di rete strettamente limitati agli store ufficiali e al QR locale: su macOS l’app non richiede com.apple.security.network.client; su Android (AndroidManifest.xml, usesCleartextTraffic=\"false\"), INTERNET e ACCESS_NETWORK_STATE servono esclusivamente per verificare l’acquisto unico tramite Google Play Billing e per il server HTTP effimero sulla rete locale dello studio durante il trasferimento QR Wi‑Fi; analogamente, Apple StoreKit 2 e Microsoft Store contattano lo store solo per l’acquisto o il ripristino, senza mai trasmettere dati personali o sanitari."
         ],
         hCollection: "3. Zero raccolta remota, canali di condivisione e finalità documentale",
         collection: [
@@ -257,7 +258,7 @@
         hRetention: "4. Conservazione e cancellazione immediata (inclusi i file temporanei)",
         retention: [
           "Conservazione sotto il tuo esclusivo controllo: i dati restano solo nella cassaforte cifrata del tuo dispositivo finché decidi di mantenerli.",
-          "Cancellazione immediata: puoi eliminare singoli referti, visite o profili, oppure usare «Impostazioni e backup → Cancella tutti i miei dati» per distruggere subito cassaforte cifrata, allegati, file temporanei e chiave del Portachiavi (su macOS esegui «Cancella tutti i miei dati» prima di disinstallare l’app)."
+          "Cancellazione immediata: puoi eliminare singoli referti, visite o profili, oppure usare «Impostazioni e backup → Cancella tutti i miei dati» per distruggere subito cassaforte cifrata, allegati, file temporanei e chiave locale (su iOS, iPadOS e Android la disinstallazione rimuove il contenitore isolato; su macOS e Windows esegui «Cancella tutti i miei dati» prima di disinstallare l’app)."
         ],
         hRights: "5. Diritti dell’interessato (GDPR artt. 15–22)",
         rights: [
@@ -266,21 +267,21 @@
         ],
         hTech: "6. Architettura crittografica locale",
         tech: [
-          "Cifratura locale AES-256-GCM (Apple CryptoKit) con chiave a 256 bit nel Portachiavi locale (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, esclusa dal cloud).",
-          "Copie .mivisita cifrate con password (MVBK3: PBKDF2-HMAC-SHA256 a 600.000 iterazioni + AES-256-GCM), password PDF AES-128 opzionale e acquisti tramite Apple StoreKit 2."
+          "Cifratura locale AES-256-GCM con chiave a 256 bit vincolata al dispositivo: Apple CryptoKit e Portachiavi locale (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) su iOS, iPadOS e macOS; AndroidKeyStore su Android; e Windows DPAPI (CryptProtectData) su Windows 10/11, esclusa dal cloud.",
+          "Copie multipiattaforma .mivisita cifrate con password (MVBK3: PBKDF2-HMAC-SHA256 a 600.000 iterazioni + AES-256-GCM), password PDF AES-128 opzionale e acquisti tramite Apple StoreKit 2, Google Play Billing e Microsoft Store."
         ]
       },
       pt: {
         back: "← Voltar à SinteMed",
         title: "SinteMed — Política de Privacidade e Verificação Técnica",
-        updated: "Última atualização: 22 de novembro de 2026",
+        updated: "Última atualização: 25 de dezembro de 2026",
         hController: "1. Responsável e contacto",
         pController: "Responsável pelo projeto: Dr. Fernando Gómez Sancha (projeto pessoal independente · Madrid, Espanha). Contacto de privacidade e suporte: contacto@sintemed.app.",
         hVerify: "2. Como comprovar o armazenamento local cifrado no seu dispositivo",
         verify: [
           "Teste completo em Modo de Avião: criar perfis, digitalizar relatórios, executar OCR, copiar secções de conclusão (com o original atrás) e gerar o PDF A4 funciona 100 % offline.",
-          "Etiqueta de privacidade da App Store («Dados não recolhidos»): PrivacyInfo.xcprivacy declara NSPrivacyCollectedDataTypes = [] e NSPrivacyTracking = false, sem SDKs de terceiros.",
-          "Sem contas nem permissão de cliente de Internet no Mac (sem com.apple.security.network.client)."
+          "Declarações oficiais de privacidade («Dados não recolhidos»): na Apple App Store, PrivacyInfo.xcprivacy declara NSPrivacyCollectedDataTypes = [] e NSPrivacyTracking = false; no Google Play (Segurança dos dados), o Android declara zero dados recolhidos ou partilhados e android:allowBackup=\"false\", sem SDKs de terceiros.",
+          "Sem contas e permissões de rede estritamente limitadas às lojas oficiais e ao QR local: no macOS a aplicação não solicita com.apple.security.network.client; no Android (AndroidManifest.xml, usesCleartextTraffic=\"false\"), INTERNET e ACCESS_NETWORK_STATE são usados apenas para validar a compra única via Google Play Billing e para o servidor HTTP efémero na rede local do consultório durante a transferência QR Wi‑Fi; do mesmo modo, Apple StoreKit 2 e Microsoft Store apenas contactam a loja oficial na compra ou restauro, sem nunca enviar dados pessoais ou clínicos."
         ],
         hCollection: "3. Zero recolha remota, canais de partilha e finalidade documental",
         collection: [
@@ -291,7 +292,7 @@
         hRetention: "4. Conservação e eliminação imediata (incluindo ficheiros temporários)",
         retention: [
           "Conservação sob o seu controlo exclusivo: todos os dados permanecem apenas no cofre cifrado local do seu dispositivo enquanto decidir mantê-los.",
-          "Eliminação a qualquer momento: elimine relatórios, consultas ou perfis individuais, ou utilize «Definições e Cópia → Apagar todos os meus dados» para destruir de imediato o cofre cifrado, anexos, ficheiros temporários e a chave do Porta-chaves (no macOS execute «Apagar todos os meus dados» antes de desinstalar a aplicação)."
+          "Eliminação a qualquer momento: elimine relatórios, consultas ou perfis individuais, ou utilize «Definições e Cópia → Apagar todos os meus dados» para destruir de imediato o cofre cifrado, anexos, ficheiros temporários e a chave local (no iOS, iPadOS e Android a desinstalação remove o contentor isolado; no macOS e Windows execute «Apagar todos os meus dados» antes de desinstalar a aplicação)."
         ],
         hRights: "5. Direitos de proteção de dados (RGPD arts. 15.º–22.º)",
         rights: [
@@ -300,21 +301,21 @@
         ],
         hTech: "6. Arquitetura criptográfica local",
         tech: [
-          "Cofre local cifrado com AES-256-GCM (Apple CryptoKit) e chave de 256 bits no Porta-chaves local (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, excluído da nuvem).",
-          "Cópias .mivisita protegidas por palavra-passe (MVBK3: PBKDF2-HMAC-SHA256 com 600 000 iterações + AES-256-GCM), palavra-passe PDF AES-128 opcional e compras via Apple StoreKit 2."
+          "Cofre local cifrado com AES-256-GCM e chave de 256 bits vinculada ao dispositivo: Apple CryptoKit e Porta-chaves local (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) no iOS, iPadOS e macOS; AndroidKeyStore no Android; e Windows DPAPI (CryptProtectData) no Windows 10/11, sempre excluída da nuvem.",
+          "Cópias multiplataforma .mivisita protegidas por palavra-passe (MVBK3: PBKDF2-HMAC-SHA256 com 600 000 iterações + AES-256-GCM), palavra-passe PDF AES-128 opcional e compras via Apple StoreKit 2, Google Play Billing e Microsoft Store."
         ]
       },
       bg: {
         back: "← Назад към SinteMed",
         title: "SinteMed — Политика за поверителност и техническа проверка",
-        updated: "Последна актуализация: 22 ноември 2026 г.",
+        updated: "Последна актуализация: 25 декември 2026 г.",
         hController: "1. Администратор и връзка",
         pController: "Ръководител на проекта: д-р Фернандо Гомес Санча (независим личен проект · Мадрид, Испания). Контакт за поверителност и поддръжка: contacto@sintemed.app.",
         hVerify: "2. Как сами да проверите локалното криптирано съхранение",
         verify: [
           "Пълен тест в Самолетен режим: създаване на профили, сканиране на документи, OCR, копиране на раздели със заключение (с оригинала отзад) и генериране на A4 PDF работят изцяло офлайн.",
-          "Етикет за поверителност в App Store („Не се събират данни“): PrivacyInfo.xcprivacy декларира NSPrivacyCollectedDataTypes = [] и NSPrivacyTracking = false, без външни SDK.",
-          "Без акаунти и без разрешение за изходящ интернет на Mac (липсва com.apple.security.network.client)."
+          "Официални декларации за поверителност („Не се събират данни“): в Apple App Store PrivacyInfo.xcprivacy декларира NSPrivacyCollectedDataTypes = [] и NSPrivacyTracking = false; в Google Play (Безопасност на данните) Android декларира нула събрани или споделени данни и android:allowBackup=\"false\", без външни SDK.",
+          "Без акаунти и мрежови права, строго ограничени до официалните магазини и локалния QR: на macOS приложението не изисква com.apple.security.network.client; на Android (AndroidManifest.xml, usesCleartextTraffic=\"false\") INTERNET и ACCESS_NETWORK_STATE се използват единствено за еднократната покупка чрез Google Play Billing и за временния локален HTTP сървър при Wi‑Fi QR в кабинета; аналогично Apple StoreKit 2 и Microsoft Store се свързват с магазина само при покупка или възстановяване, без никога да изпращат лични или медицински данни."
         ],
         hCollection: "3. Нулево събиране на данни, начини на споделяне и документално предназначение",
         collection: [
@@ -325,7 +326,7 @@
         hRetention: "4. Съхранение и незабавно изтриване (включително временните файлове)",
         retention: [
           "Съхранение изцяло под Ваш контрол: всички данни остават единствено в локалния криптиран трезор на устройството Ви, докато решите да ги пазите.",
-          "Незабавно изтриване по всяко време: изтрийте отделни документи, прегледи или профили, или използвайте „Настройки и архив → Изтриване на всички мои данни“ за незабавно унищожаване на криптирания трезор, прикачените документи, временните файлове и ключа в Keychain (на macOS изпълнете „Изтриване на всички мои данни“ преди деинсталиране)."
+          "Незабавно изтриване по всяко време: изтрийте отделни документи, прегледи или профили, или използвайте „Настройки и архив → Изтриване на всички мои данни“ за незабавно унищожаване на криптирания трезор, прикачените документи, временните файлове и локалния ключ (на iOS, iPadOS и Android деинсталирането премахва контейнера; на macOS и Windows изпълнете „Изтриване на всички мои данни“ преди деинсталиране)."
         ],
         hRights: "5. Права за защита на данните (ОРЗД чл. 15–22)",
         rights: [
@@ -334,21 +335,21 @@
         ],
         hTech: "6. Локална криптографска архитектура",
         tech: [
-          "Локално криптиране AES-256-GCM (Apple CryptoKit) с 256-битов ключ в локалния Keychain (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, изключен от облачни копия).",
-          "Защитени с парола .mivisita архиви (MVBK3: PBKDF2-HMAC-SHA256 с 600 000 итерации + AES-256-GCM), незадължителна AES-128 парола за PDF и покупки чрез Apple StoreKit 2."
+          "Локално криптиране AES-256-GCM с 256-битов ключ на устройството: Apple CryptoKit и локален Keychain (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) на iOS, iPadOS и macOS; AndroidKeyStore на Android; и Windows DPAPI (CryptProtectData) на Windows 10/11, без облачни копия.",
+          "Многоплатформени защитени с парола .mivisita архиви (MVBK3: PBKDF2-HMAC-SHA256 с 600 000 итерации + AES-256-GCM), незадължителна AES-128 парола за PDF и покупки чрез Apple StoreKit 2, Google Play Billing и Microsoft Store."
         ]
       },
       ru: {
         back: "← Назад к SinteMed",
         title: "SinteMed — Политика конфиденциальности и техническая проверка",
-        updated: "Последнее обновление: 22 ноября 2026 г.",
+        updated: "Последнее обновление: 25 декабря 2026 г.",
         hController: "1. Ответственное лицо и контакты",
         pController: "Автор и владелец проекта: д-р Фернандо Гомес Санча (независимый личный проект · Мадрид, Испания). Контакт по вопросам конфиденциальности и поддержки: contacto@sintemed.app.",
         hVerify: "2. Как самостоятельно проверить локальное зашифрованное хранение",
         verify: [
           "Проверка в Авиарежиме от начала до конца: создание профилей, сканирование заключений, OCR, копирование разделов заключения (с оригиналом следом) и создание PDF A4 полностью работают без интернета.",
-          "Метка конфиденциальности App Store («Данные не собираются»): PrivacyInfo.xcprivacy содержит NSPrivacyCollectedDataTypes = [] и NSPrivacyTracking = false, без сторонней аналитики и SDK.",
-          "Без учётных записей и без разрешения на исходящий интернет на Mac (нет com.apple.security.network.client)."
+          "Официальные декларации конфиденциальности («Данные не собираются»): в Apple App Store PrivacyInfo.xcprivacy содержит NSPrivacyCollectedDataTypes = [] и NSPrivacyTracking = false; в Google Play (Безопасность данных) Android декларирует нулевой сбор и передачу данных и android:allowBackup=\"false\", без сторонних SDK.",
+          "Без учётных записей и со строго ограниченными сетевыми правами: на macOS приложение не запрашивает com.apple.security.network.client; на Android (AndroidManifest.xml, usesCleartextTraffic=\"false\") INTERNET и ACCESS_NETWORK_STATE используются исключительно для проверки разовой покупки через Google Play Billing и для временного локального HTTP-сервера при передаче по Wi‑Fi QR в кабинете; аналогично Apple StoreKit 2 и Microsoft Store обращаются к официальному магазину только при покупке или восстановлении, никогда не передавая личные или медицинские данные."
         ],
         hCollection: "3. Нулевой сбор данных, способы передачи и документальное назначение",
         collection: [
@@ -359,7 +360,7 @@
         hRetention: "4. Хранение и мгновенное удаление данных (включая временные файлы)",
         retention: [
           "Хранение полностью под вашим контролем: все данные находятся исключительно в зашифрованном локальном хранилище вашего устройства, пока вы сами их храните.",
-          "Мгновенное удаление в любой момент: удаляйте отдельные документы, визиты или профили либо нажмите «Настройки и копия → Удалить все мои данные» для немедленного уничтожения зашифрованного хранилища, вложений, временные файлы также удаляются вместе с ключом Связки ключей (на macOS выполните «Удалить все мои данные» перед удалением приложения)."
+          "Мгновенное удаление в любой момент: удаляйте отдельные документы, визиты или профили либо нажмите «Настройки и копия → Удалить все мои данные» для немедленного уничтожения зашифрованного хранилища, вложений, временных файлов и локального ключа (на iOS, iPadOS и Android удаление приложения стирает изолированный контейнер; на macOS и Windows выполните «Удалить все мои данные» перед удалением приложения)."
         ],
         hRights: "5. Права субъекта данных (GDPR ст. 15–22)",
         rights: [
@@ -368,21 +369,21 @@
         ],
         hTech: "6. Локальная криптографическая архитектура",
         tech: [
-          "Шифрование хранилища AES-256-GCM (Apple CryptoKit) с 256-битным ключом в локальной Связке ключей Apple (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, без облачного копирования).",
-          "Потоковые резервные копии .mivisita под паролем (MVBK3: PBKDF2-HMAC-SHA256 с 600 000 итераций + AES-256-GCM), опциональная защита PDF паролем AES-128 и покупки через Apple StoreKit 2."
+          "Шифрование хранилища AES-256-GCM с 256-битным ключом на устройстве: Apple CryptoKit и локальная Связка ключей (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) на iOS, iPadOS и macOS; AndroidKeyStore на Android; и Windows DPAPI (CryptProtectData) на Windows 10/11, без облачного копирования.",
+          "Кроссплатформенные резервные копии .mivisita под паролем (MVBK3: PBKDF2-HMAC-SHA256 с 600 000 итераций + AES-256-GCM), опциональная защита PDF паролем AES-128 и покупки через Apple StoreKit 2, Google Play Billing и Microsoft Store."
         ]
       },
       ro: {
         back: "← Înapoi la SinteMed",
         title: "SinteMed — Politica de confidențialitate și verificare tehnică",
-        updated: "Ultima actualizare: 22 noiembrie 2026",
+        updated: "Ultima actualizare: 25 decembrie 2026",
         hController: "1. Operator și contact",
         pController: "Titularul proiectului: Dr. Fernando Gómez Sancha (proiect personal independent · Madrid, Spania). Contact confidențialitate și asistență: contacto@sintemed.app.",
         hVerify: "2. Cum puteți verifica personal stocarea locală criptată",
         verify: [
           "Test complet în Modul Avion: crearea profilurilor, scanarea documentelor, OCR, copierea secțiunilor de concluzie (cu originalul atașat) și generarea PDF-ului A4 funcționează integral offline.",
-          "Eticheta de confidențialitate App Store („Nu se colectează date”): PrivacyInfo.xcprivacy declară NSPrivacyCollectedDataTypes = [] și NSPrivacyTracking = false, fără SDK-uri terțe.",
-          "Fără conturi și fără permisiune de internet de ieșire pe Mac (fără com.apple.security.network.client)."
+          "Declarații oficiale de confidențialitate („Nu se colectează date”): în Apple App Store, PrivacyInfo.xcprivacy declară NSPrivacyCollectedDataTypes = [] și NSPrivacyTracking = false; în Google Play (Siguranța datelor), Android declară zero date colectate sau partajate și android:allowBackup=\"false\", fără SDK-uri terțe.",
+          "Fără conturi și permisiuni de rețea limitate strict la magazinele oficiale și QR-ul local: pe macOS aplicația nu solicită com.apple.security.network.client; pe Android (AndroidManifest.xml, usesCleartextTraffic=\"false\"), INTERNET și ACCESS_NETWORK_STATE sunt folosite exclusiv pentru verificarea achiziției unice prin Google Play Billing și pentru serverul HTTP efemer din rețeaua locală a cabinetului la transferul QR Wi‑Fi; la fel, Apple StoreKit 2 și Microsoft Store contactează magazinul doar la cumpărare sau restaurare, fără a transmite vreodată date personale sau medicale."
         ],
         hCollection: "3. Zero colectare la distanță, canale de partajare și scop documentar",
         collection: [
@@ -393,7 +394,7 @@
         hRetention: "4. Păstrarea și ștergerea imediată a datelor (inclusiv fișierele temporare)",
         retention: [
           "Păstrare exclusiv sub controlul dvs.: toate datele rămân doar în seiful criptat local al dispozitivului dvs. atât timp cât alegeți să le păstrați.",
-          "Ștergere imediată oricând: puteți șterge rapoarte, consultații sau profiluri individuale ori puteți folosi „Setări și copie → Ștergeți toate datele mele” pentru a distruge imediat seiful criptat, atașamentele, fișierele temporare și cheia din Portchei (pe macOS folosiți „Ștergeți toate datele mele” înainte de dezinstalare)."
+          "Ștergere imediată oricând: puteți șterge rapoarte, consultații sau profiluri individuale ori puteți folosi „Setări și copie → Ștergeți toate datele mele” pentru a distruge imediat seiful criptat, atașamentele, fișierele temporare și cheia locală (pe iOS, iPadOS și Android dezinstalarea elimină containerul izolat; pe macOS și Windows folosiți „Ștergeți toate datele mele” înainte de dezinstalare)."
         ],
         hRights: "5. Drepturile dvs. privind protecția datelor (RGPD art. 15–22)",
         rights: [
@@ -402,21 +403,21 @@
         ],
         hTech: "6. Arhitectură criptografică locală",
         tech: [
-          "Criptare locală AES-256-GCM (Apple CryptoKit) cu cheie de 256 biți în Portcheiul local (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, exclusă din cloud).",
-          "Copii .mivisita protejate prin parolă (MVBK3: PBKDF2-HMAC-SHA256 cu 600.000 de iterații + AES-256-GCM), parolă PDF AES-128 opțională și achiziții prin Apple StoreKit 2."
+          "Criptare locală AES-256-GCM cu cheie de 256 biți legată de dispozitiv: Apple CryptoKit și Portcheiul local (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) pe iOS, iPadOS și macOS; AndroidKeyStore pe Android; și Windows DPAPI (CryptProtectData) pe Windows 10/11, exclusă din cloud.",
+          "Copii multiplatformă .mivisita protejate prin parolă (MVBK3: PBKDF2-HMAC-SHA256 cu 600.000 de iterații + AES-256-GCM), parolă PDF AES-128 opțională și achiziții prin Apple StoreKit 2, Google Play Billing și Microsoft Store."
         ]
       },
       uk: {
         back: "← Назад до SinteMed",
         title: "SinteMed — Політика конфіденційності та технічна перевірка",
-        updated: "Останнє оновлення: 22 листопада 2026 р.",
+        updated: "Останнє оновлення: 25 грудня 2026 р.",
         hController: "1. Відповідальна особа та контакти",
         pController: "Автор і власник проєкту: д-р Фернандо Гомес Санча (незалежний особистий проєкт · Мадрид, Іспанія). Контакт з питань конфіденційності та підтримки: contacto@sintemed.app.",
         hVerify: "2. Як самостійно перевірити локальне зашифроване зберігання",
         verify: [
           "Повна перевірка в Режимі польоту: створення профілів, сканування документів, OCR, копіювання розділів висновку (з оригіналом слідом) і формування PDF A4 працюють повністю офлайн.",
-          "Мітка конфіденційності App Store («Дані не збираються»): PrivacyInfo.xcprivacy декларує NSPrivacyCollectedDataTypes = [] і NSPrivacyTracking = false, без сторонніх SDK.",
-          "Без облікових записів і без дозволу на вихідний інтернет на Mac (немає com.apple.security.network.client)."
+          "Офіційні декларації конфіденційності («Дані не збираються»): в Apple App Store PrivacyInfo.xcprivacy декларує NSPrivacyCollectedDataTypes = [] і NSPrivacyTracking = false; у Google Play (Безпека даних) Android декларує нульовий збір і передавання даних та android:allowBackup=\"false\", без сторонніх SDK.",
+          "Без облікових записів і зі строго обмеженими мережевими дозволами: на macOS застосунок не запитує com.apple.security.network.client; на Android (AndroidManifest.xml, usesCleartextTraffic=\"false\") INTERNET і ACCESS_NETWORK_STATE використовуються виключно для перевірки одноразової покупки через Google Play Billing і для тимчасового локального HTTP-сервера під час передавання через Wi‑Fi QR у кабінеті; так само Apple StoreKit 2 і Microsoft Store звертаються до офіційного магазину лише під час покупки чи відновлення, ніколи не передаючи особистих або медичних даних."
         ],
         hCollection: "3. Нульовий збір даних, канали поширення та документальне призначення",
         collection: [
@@ -427,7 +428,7 @@
         hRetention: "4. Зберігання та миттєве видалення даних (включно з тимчасовими файлами)",
         retention: [
           "Зберігання виключно під вашим контролем: усі дані залишаються лише в зашифрованому локальному сховищі вашого пристрою, доки ви їх зберігаєте.",
-          "Миттєве видалення будь-коли: видаляйте окремі документи, візити чи профілі або скористайтеся пунктом «Налаштування та копія → Видалити всі мої дані», щоб негайно знищити зашифроване сховище, вкладення, тимчасові файли та ключ В’язки ключів (на macOS виконайте «Видалити всі мої дані» перед видаленням застосунку)."
+          "Миттєве видалення будь-коли: видаляйте окремі документи, візити чи профілі або скористайтеся пунктом «Налаштування та копія → Видалити всі мої дані», щоб негайно знищити зашифроване сховище, вкладення, тимчасові файли та локальний ключ (на iOS, iPadOS і Android видалення застосунку стирає ізольований контейнер; на macOS і Windows виконайте «Видалити всі мої дані» перед видаленням застосунку)."
         ],
         hRights: "5. Ваші права на захист даних (GDPR ст. 15–22)",
         rights: [
@@ -436,8 +437,8 @@
         ],
         hTech: "6. Локальна криптографічна архітектура",
         tech: [
-          "Локальне шифрування AES-256-GCM (Apple CryptoKit) із 256-бітним ключем у локальній В’язці ключів (kSecAttrAccessibleWhenUnlockedThisDeviceOnly, без хмарних копій).",
-          "Потокові захищені паролем копії .mivisita (MVBK3: PBKDF2-HMAC-SHA256 із 600 000 ітерацій + AES-256-GCM), опційний захист PDF паролем AES-128 та покупки через Apple StoreKit 2."
+          "Локальне шифрування AES-256-GCM із 256-бітним ключем на пристрої: Apple CryptoKit і локальна В’язка ключів (kSecAttrAccessibleWhenUnlockedThisDeviceOnly) на iOS, iPadOS і macOS; AndroidKeyStore на Android; та Windows DPAPI (CryptProtectData) на Windows 10/11, без хмарних копій.",
+          "Міжплатформні захищені паролем копії .mivisita (MVBK3: PBKDF2-HMAC-SHA256 із 600 000 ітерацій + AES-256-GCM), опційний захист PDF паролем AES-128 та покупки через Apple StoreKit 2, Google Play Billing і Microsoft Store."
         ]
       }
     };
