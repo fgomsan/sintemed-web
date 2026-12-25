@@ -345,7 +345,11 @@ for (const plat of PLATFORMS) {
   w.close();
 }
 
-// 3. Validate privacy.html across all 10 languages
+// 3. Validate privacy.html across all 10 languages (strictly visible rendered DOM text, excluding <script>/<style>/<noscript>)
+const seenPrivacyRenderedByLang = new Map();
+const BLANKET_INACCURATE_SDK_RE =
+  /sin SDKs de terceros[^.;]*en ninguna plataforma|exist on any platform|or usage data on any external server|Android[^.;]*(?:sans SDK tiers|ohne Drittanbieter-SDKs|senza SDK di terze parti|sem SDKs de terceiros|без външни SDK|без сторонних SDK|fără SDK-uri terțe|без сторонніх SDK)/i;
+
 for (const lang of EXPECTED_LANGS) {
   const dom = new JSDOM(privacyHtml, {
     url: `https://sintemed.app/privacy.html?lang=${lang}`,
@@ -363,21 +367,44 @@ for (const lang of EXPECTED_LANGS) {
     const items = doc.querySelectorAll(`#${listId} li`);
     check(items.length >= 2, `privacy.html?lang=${lang}: #${listId} expected >= 2 items, found ${items.length}`);
   }
-  const fullPrivacyText = doc.body.textContent || "";
-  check(/Google Play/i.test(fullPrivacyText), `privacy.html?lang=${lang}: omits Google Play / Android privacy & billing scope`);
-  check(/Microsoft Store|Windows/i.test(fullPrivacyText), `privacy.html?lang=${lang}: omits Windows / Microsoft Store scope`);
-  check(/StoreKit|App Store/i.test(fullPrivacyText), `privacy.html?lang=${lang}: omits App Store / StoreKit scope`);
+
+  const bodyClone = doc.body.cloneNode(true);
+  bodyClone.querySelectorAll("script, style, noscript, [hidden]").forEach((el) => el.remove());
+  const visiblePrivacyText = (bodyClone.textContent || "").replace(/\s+/g, " ").trim();
+  const renderedListsText = ["#listVerify", "#listCollection", "#listRetention", "#listRights", "#listTech"]
+    .map((sel) => doc.querySelector(sel)?.textContent || "")
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+
   check(
-    /Google ML Kit Text Recognition/i.test(fullPrivacyText),
-    `privacy.html?lang=${lang}: omits Android Google ML Kit Text Recognition on-device OCR & technical telemetry disclosure (P1-22)`
+    !/PRIVACY_I18N|fillList|window\.history\.replaceState/.test(visiblePrivacyText),
+    `privacy.html?lang=${lang}: visiblePrivacyText leaked inline <script> source`
+  );
+  for (const [prevLang, prevText] of seenPrivacyRenderedByLang.entries()) {
+    check(
+      prevText !== renderedListsText,
+      `privacy.html?lang=${lang}: rendered text duplicates lang="${prevLang}" (silent fallback)`
+    );
+  }
+  seenPrivacyRenderedByLang.set(lang, renderedListsText);
+
+  check(/Google Play/i.test(renderedListsText), `privacy.html?lang=${lang}: visible DOM omits Google Play / Android privacy & billing scope`);
+  check(/Microsoft Store/i.test(renderedListsText), `privacy.html?lang=${lang}: visible DOM omits Microsoft Store scope`);
+  check(/Apple StoreKit 2/i.test(renderedListsText), `privacy.html?lang=${lang}: visible DOM omits Apple StoreKit 2 scope`);
+  check(/AndroidKeyStore/i.test(renderedListsText), `privacy.html?lang=${lang}: visible DOM omits AndroidKeyStore vault disclosure`);
+  check(/Windows DPAPI/i.test(renderedListsText), `privacy.html?lang=${lang}: visible DOM omits Windows DPAPI vault disclosure`);
+  check(
+    /Google ML Kit Text Recognition/i.test(renderedListsText),
+    `privacy.html?lang=${lang}: visible DOM omits Android Google ML Kit Text Recognition on-device OCR & technical telemetry disclosure (P1-22)`
   );
   check(
-    /developers\.google\.com\/ml-kit\/android-data-disclosure/i.test(fullPrivacyText),
-    `privacy.html?lang=${lang}: omits official Google ML Kit Android Data Disclosure reference (P1-22)`
+    /developers\.google\.com\/ml-kit\/android-data-disclosure/i.test(renderedListsText),
+    `privacy.html?lang=${lang}: visible DOM omits official Google ML Kit Android Data Disclosure reference (P1-22)`
   );
   check(
-    !/en ninguna plataforma|exist on any platform|or usage data on any external server/i.test(fullPrivacyText),
-    `privacy.html?lang=${lang}: retains inaccurate blanket zero-SDK/usage claim contradicting ML Kit technical telemetry`
+    !BLANKET_INACCURATE_SDK_RE.test(visiblePrivacyText),
+    `privacy.html?lang=${lang}: visible DOM retains inaccurate blanket zero-SDK/usage claim contradicting ML Kit technical telemetry`
   );
   const faqQ02 = faq?.sections?.[0]?.items?.find((it) => it.id === "q02")?.a?.[lang] || "";
   check(
