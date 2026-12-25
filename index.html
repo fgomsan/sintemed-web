@@ -278,7 +278,14 @@
     }
     .btn-primary:hover, .btn-secondary:hover, .btn-store:hover { transform: translateY(-2px); }
     .btn-primary svg, .btn-store svg, .nav-cta svg { flex-shrink: 0; }
-    [hidden], .btn-store[hidden], svg[hidden] { display: none !important; }
+    [hidden], .btn-primary[hidden], .btn-store[hidden], svg[hidden] { display: none !important; }
+    #heroCtaRow, #descargar { scroll-margin-top: 96px; }
+    .choose-store-note {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 auto 12px;
+    }
     .lang-btn:focus-visible,
     .lang-select:focus-visible,
     .nav-author-link:focus-visible,
@@ -918,6 +925,7 @@
           <svg id="navAppleIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
           <svg id="navMsIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M2 2h9.5v9.5H2V2zm10.5 0H22v9.5h-9.5V2zM2 12.5h9.5V22H2v-9.5zm10.5 0H22V22h-9.5v-9.5z"/></svg>
           <svg id="navPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden style="display:none;"><path d="M3.6 2.2c-.4.4-.6 1-.6 1.8v16c0 .8.2 1.4.6 1.8l.1.1 9-9v-.2l-9-9-.1-.1zm12 12.1-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zM15.5 15 12.5 12 3.6 20.9c.3.4.9.4 1.6 0L15.5 15zm0-6L5.2 3.1c-.7-.4-1.3-.4-1.6 0L12.5 12l3-3z"/></svg>
+          <svg id="navChooseIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden style="display:none;"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           <span id="navDownloadLabel"></span>
         </a>
       </div>
@@ -931,6 +939,7 @@
         <h1 data-i18n="heroTitle"></h1>
         <p class="hero-sub" data-i18n="heroSub"></p>
 
+        <p class="choose-store-note" id="heroChooseNote" data-i18n="chooseStoreHint" hidden></p>
         <div class="cta-row" id="heroCtaRow">
           <a href="https://apps.apple.com/app/id6837215636" id="heroDownloadBtn" class="btn-primary" target="_blank" rel="noopener">
             <svg id="heroAppleIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
@@ -1065,6 +1074,7 @@
           </div>
           <h3 data-i18n="modelTitle"></h3>
           <p data-i18n="modelBody"></p>
+          <p class="choose-store-note" id="bottomChooseNote" data-i18n="chooseStoreHint" hidden></p>
           <div class="cta-row" id="bottomCtaRow" style="margin-bottom:0;">
             <a href="https://apps.apple.com/app/id6837215636" id="bottomDownloadBtn" class="btn-primary" target="_blank" rel="noopener">
               <svg id="bottomAppleIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
@@ -1149,8 +1159,8 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="i18n_10lang.js?v=20261225v101"></script>
-  <script src="faq_10lang.js?v=20261225v101"></script>
+  <script src="i18n_10lang.js?v=20261225v101r2"></script>
+  <script src="faq_10lang.js?v=20261225v101r2"></script>
   <script>
     (function () {
       // URLs públicas oficiales de tiendas (5/5 plataformas activas: App Store, Google Play y Microsoft Store):
@@ -1158,9 +1168,10 @@
       const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9N1SMN9F7G7W";
       const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=es.icua.sintemed";
       const ua = (navigator && navigator.userAgent) || "";
-      const isAndroidVisitor = /\bAndroid/i.test(ua);
+      const isAndroidVisitor = /\bAndroid\b/i.test(ua);
       const isWindowsVisitor = !isAndroidVisitor && /\bWin/i.test(ua);
-      const primaryStore = isAndroidVisitor ? "play" : (isWindowsVisitor ? "ms" : "apple");
+      const isAppleVisitor = !isAndroidVisitor && !isWindowsVisitor && /\b(?:iPhone|iPad|iPod|Macintosh|Mac OS X)\b/i.test(ua);
+      const primaryStore = isAndroidVisitor ? "play" : (isWindowsVisitor ? "ms" : (isAppleVisitor ? "apple" : "ambiguous"));
 
       const langs = ["es", "en", "fr", "de", "it", "pt", "bg", "ru", "ro", "uk"];
       const bar = document.getElementById("langBar");
@@ -1238,29 +1249,61 @@
         const msAria = dict.ctaMsStoreAria || msHeroLabel;
         const playAria = dict.ctaPlayStoreAria || playLabel;
 
-        const primaryHref = primaryStore === "play" ? playUrl : (primaryStore === "ms" ? msUrl : appleUrl);
-        const primaryNavLabel = primaryStore === "play" ? playLabel : (primaryStore === "ms" ? msNavLabel : appleNavLabel);
-        const primaryCtaLabel = primaryStore === "play" ? playLabel : (primaryStore === "ms" ? msHeroLabel : appleHeroLabel);
-        const primaryAria = primaryStore === "play" ? playAria : (primaryStore === "ms" ? msAria : appleAria);
+        const isAmbiguous = primaryStore === "ambiguous";
+        const heroChooseNote = document.getElementById("heroChooseNote");
+        const bottomChooseNote = document.getElementById("bottomChooseNote");
+        if (heroChooseNote) heroChooseNote.hidden = !isAmbiguous;
+        if (bottomChooseNote) bottomChooseNote.hidden = !isAmbiguous;
 
-        document.getElementById("navDownloadLabel").textContent = primaryNavLabel;
-        document.getElementById("heroDownloadLabel").textContent = primaryCtaLabel;
-        document.getElementById("bottomDownloadLabel").textContent = primaryCtaLabel;
-
-        ["nav", "hero", "bottom"].forEach((prefix) => {
-          toggleIcon(prefix + "AppleIcon", primaryStore === "apple");
-          toggleIcon(prefix + "MsIcon", primaryStore === "ms");
-          toggleIcon(prefix + "PlayIcon", primaryStore === "play");
-          const btnEl = document.getElementById(prefix + "DownloadBtn");
-          if (btnEl) {
-            btnEl.href = primaryHref;
-            btnEl.target = "_blank";
-            btnEl.rel = "noopener";
-            btnEl.setAttribute("aria-label", primaryAria);
+        const navEl = document.getElementById("navDownloadBtn");
+        if (isAmbiguous) {
+          const chooseNavLabel = dict.navCtaChooseStore || "Elegir tienda";
+          const chooseNavAria = dict.navCtaChooseStoreAria || chooseNavLabel;
+          document.getElementById("navDownloadLabel").textContent = chooseNavLabel;
+          toggleIcon("navAppleIcon", false);
+          toggleIcon("navMsIcon", false);
+          toggleIcon("navPlayIcon", false);
+          toggleIcon("navChooseIcon", true);
+          if (navEl) {
+            navEl.setAttribute("href", "#heroCtaRow");
+            navEl.removeAttribute("target");
+            navEl.removeAttribute("rel");
+            navEl.setAttribute("aria-label", chooseNavAria);
           }
-        });
+          ["hero", "bottom"].forEach((prefix) => {
+            const btnEl = document.getElementById(prefix + "DownloadBtn");
+            if (btnEl) btnEl.hidden = true;
+            toggleIcon(prefix + "AppleIcon", false);
+            toggleIcon(prefix + "MsIcon", false);
+            toggleIcon(prefix + "PlayIcon", false);
+          });
+        } else {
+          const primaryHref = primaryStore === "play" ? playUrl : (primaryStore === "ms" ? msUrl : appleUrl);
+          const primaryNavLabel = primaryStore === "play" ? playLabel : (primaryStore === "ms" ? msNavLabel : appleNavLabel);
+          const primaryCtaLabel = primaryStore === "play" ? playLabel : (primaryStore === "ms" ? msHeroLabel : appleHeroLabel);
+          const primaryAria = primaryStore === "play" ? playAria : (primaryStore === "ms" ? msAria : appleAria);
 
-        // Secondary store buttons in Hero and Footer: always display the other two stores without duplicating the primary button
+          document.getElementById("navDownloadLabel").textContent = primaryNavLabel;
+          document.getElementById("heroDownloadLabel").textContent = primaryCtaLabel;
+          document.getElementById("bottomDownloadLabel").textContent = primaryCtaLabel;
+          toggleIcon("navChooseIcon", false);
+
+          ["nav", "hero", "bottom"].forEach((prefix) => {
+            toggleIcon(prefix + "AppleIcon", primaryStore === "apple");
+            toggleIcon(prefix + "MsIcon", primaryStore === "ms");
+            toggleIcon(prefix + "PlayIcon", primaryStore === "play");
+            const btnEl = document.getElementById(prefix + "DownloadBtn");
+            if (btnEl) {
+              btnEl.hidden = false;
+              btnEl.href = primaryHref;
+              btnEl.target = "_blank";
+              btnEl.rel = "noopener";
+              btnEl.setAttribute("aria-label", primaryAria);
+            }
+          });
+        }
+
+        // Store buttons in Hero and Footer: on ambiguous platforms show all 3 stores equally; otherwise show the other 2 without duplicating primary
         [
           { ids: ["heroAppStoreBtn", "bottomAppStoreBtn"], labelIds: ["heroAppStoreLabel", "bottomAppStoreLabel"], store: "apple", url: appleUrl, label: appleHeroLabel, aria: appleAria },
           { ids: ["heroMsStoreBtn", "bottomMsStoreBtn"], labelIds: ["heroMsStoreLabel", "bottomMsStoreLabel"], store: "ms", url: msUrl, label: msHeroLabel, aria: msAria },
@@ -1273,7 +1316,7 @@
           cfg.ids.forEach((id) => {
             const el = document.getElementById(id);
             if (!el) return;
-            el.hidden = primaryStore === cfg.store;
+            el.hidden = !isAmbiguous && primaryStore === cfg.store;
             el.href = cfg.url;
             el.target = "_blank";
             el.rel = "noopener";

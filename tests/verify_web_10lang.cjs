@@ -45,10 +45,12 @@ const STORE_URLS = {
 };
 
 const PLATFORMS = [
-  { name: "iPhone", ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X)", expectedHost: "apps.apple.com", iconKey: "Apple" },
-  { name: "Android", ua: "Mozilla/5.0 (Linux; Android 14; Pixel 8)", expectedHost: "play.google.com", iconKey: "Play" },
-  { name: "Windows", ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", expectedHost: "apps.microsoft.com", iconKey: "Ms" },
-  { name: "LinuxAmbiguous", ua: "Mozilla/5.0 (X11; Linux x86_64)", expectedHost: "apps.apple.com", iconKey: "Apple" },
+  { name: "iPhone", ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X)", expectedHost: "apps.apple.com", iconKey: "Apple", ambiguous: false },
+  { name: "Macintosh", ua: "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5)", expectedHost: "apps.apple.com", iconKey: "Apple", ambiguous: false },
+  { name: "Android", ua: "Mozilla/5.0 (Linux; Android 14; Pixel 8)", expectedHost: "play.google.com", iconKey: "Play", ambiguous: false },
+  { name: "Windows", ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", expectedHost: "apps.microsoft.com", iconKey: "Ms", ambiguous: false },
+  { name: "LinuxAmbiguous", ua: "Mozilla/5.0 (X11; Linux x86_64)", expectedHost: null, iconKey: "Choose", ambiguous: true },
+  { name: "ChromeOSAmbiguous", ua: "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0)", expectedHost: null, iconKey: "Choose", ambiguous: true },
 ];
 
 const FORBIDDEN_SOON_RE =
@@ -211,58 +213,97 @@ for (const plat of PLATFORMS) {
 
     check(doc.documentElement.lang === lang, `${plat.name}/${lang}: html[lang]="${doc.documentElement.lang}"`);
 
-    // Primary buttons: navDownloadBtn, heroDownloadBtn, bottomDownloadBtn
-    for (const [btnId, prefix] of [
-      ["navDownloadBtn", "nav"],
-      ["heroDownloadBtn", "hero"],
-      ["bottomDownloadBtn", "bottom"],
-    ]) {
-      const btn = doc.getElementById(btnId);
-      check(Boolean(btn) && isElementVisible(btn), `${plat.name}/${lang}: #${btnId} missing or hidden`);
-      if (!btn) continue;
+    const heroChooseNote = doc.getElementById("heroChooseNote");
+    const bottomChooseNote = doc.getElementById("bottomChooseNote");
+    if (plat.ambiguous) {
+      // Explicit store choice mode on ambiguous platforms (P3-01)
+      check(isElementVisible(heroChooseNote), `${plat.name}/${lang}: #heroChooseNote should be visible on ambiguous platform`);
+      check(isElementVisible(bottomChooseNote), `${plat.name}/${lang}: #bottomChooseNote should be visible on ambiguous platform`);
 
-      let host = "";
-      try {
-        host = new URL(btn.href).hostname;
-      } catch (_) {}
-      check(
-        host === plat.expectedHost,
-        `${plat.name}/${lang}: #${btnId} points to "${btn.href}" (expected host ${plat.expectedHost})`
-      );
-      check(
-        btn.href === STORE_URLS[plat.expectedHost],
-        `${plat.name}/${lang}: #${btnId} exact href mismatch "${btn.href}"`
-      );
-      check(btn.target === "_blank", `${plat.name}/${lang}: #${btnId} missing target="_blank"`);
-      check((btn.rel || "").includes("noopener"), `${plat.name}/${lang}: #${btnId} missing rel="noopener"`);
-      check(btn.textContent.trim().length > 0, `${plat.name}/${lang}: #${btnId} has empty label`);
-      check(
-        (btn.getAttribute("aria-label") || "").trim().length > 0,
-        `${plat.name}/${lang}: #${btnId} missing aria-label`
-      );
+      const navBtn = doc.getElementById("navDownloadBtn");
+      check(Boolean(navBtn) && isElementVisible(navBtn), `${plat.name}/${lang}: #navDownloadBtn missing or hidden`);
+      if (navBtn) {
+        check(
+          navBtn.getAttribute("href") === "#heroCtaRow",
+          `${plat.name}/${lang}: #navDownloadBtn expected href="#heroCtaRow", got "${navBtn.getAttribute("href")}"`
+        );
+        check(!navBtn.hasAttribute("target"), `${plat.name}/${lang}: #navDownloadBtn should not open new tab for #heroCtaRow`);
+        check(
+          navBtn.textContent.trim() === i18n[lang].navCtaChooseStore,
+          `${plat.name}/${lang}: #navDownloadBtn label mismatch "${navBtn.textContent.trim()}"`
+        );
+        check(
+          (navBtn.getAttribute("aria-label") || "").trim().length > 0,
+          `${plat.name}/${lang}: #navDownloadBtn missing aria-label`
+        );
+        check(isElementVisible(doc.getElementById("navChooseIcon")), `${plat.name}/${lang}: #navChooseIcon should be visible`);
+        for (const iconKind of ["Apple", "Ms", "Play"]) {
+          check(
+            !isElementVisible(doc.getElementById(`nav${iconKind}Icon`)),
+            `${plat.name}/${lang}: #nav${iconKind}Icon should be hidden on ambiguous platform`
+          );
+        }
+      }
+      check(!isElementVisible(doc.getElementById("heroDownloadBtn")), `${plat.name}/${lang}: #heroDownloadBtn should be hidden on ambiguous platform`);
+      check(!isElementVisible(doc.getElementById("bottomDownloadBtn")), `${plat.name}/${lang}: #bottomDownloadBtn should be hidden on ambiguous platform`);
+    } else {
+      check(!isElementVisible(heroChooseNote), `${plat.name}/${lang}: #heroChooseNote should be hidden on detected platform`);
+      check(!isElementVisible(bottomChooseNote), `${plat.name}/${lang}: #bottomChooseNote should be hidden on detected platform`);
+      check(!isElementVisible(doc.getElementById("navChooseIcon")), `${plat.name}/${lang}: #navChooseIcon should be hidden on detected platform`);
 
-      // Verify exactly the matching store SVG icon is visible
-      for (const iconKind of ["Apple", "Ms", "Play"]) {
-        const iconEl = doc.getElementById(`${prefix}${iconKind}Icon`);
-        check(Boolean(iconEl), `${plat.name}/${lang}: missing SVG #${prefix}${iconKind}Icon inside #${btnId}`);
-        if (iconEl) {
-          const visible = isElementVisible(iconEl);
-          if (iconKind === plat.iconKey) {
-            check(visible, `${plat.name}/${lang}: #${prefix}${iconKind}Icon should be visible`);
-          } else {
-            check(!visible, `${plat.name}/${lang}: #${prefix}${iconKind}Icon should be hidden`);
+      // Primary buttons: navDownloadBtn, heroDownloadBtn, bottomDownloadBtn
+      for (const [btnId, prefix] of [
+        ["navDownloadBtn", "nav"],
+        ["heroDownloadBtn", "hero"],
+        ["bottomDownloadBtn", "bottom"],
+      ]) {
+        const btn = doc.getElementById(btnId);
+        check(Boolean(btn) && isElementVisible(btn), `${plat.name}/${lang}: #${btnId} missing or hidden`);
+        if (!btn) continue;
+
+        let host = "";
+        try {
+          host = new URL(btn.href).hostname;
+        } catch (_) {}
+        check(
+          host === plat.expectedHost,
+          `${plat.name}/${lang}: #${btnId} points to "${btn.href}" (expected host ${plat.expectedHost})`
+        );
+        check(
+          btn.href === STORE_URLS[plat.expectedHost],
+          `${plat.name}/${lang}: #${btnId} exact href mismatch "${btn.href}"`
+        );
+        check(btn.target === "_blank", `${plat.name}/${lang}: #${btnId} missing target="_blank"`);
+        check((btn.rel || "").includes("noopener"), `${plat.name}/${lang}: #${btnId} missing rel="noopener"`);
+        check(btn.textContent.trim().length > 0, `${plat.name}/${lang}: #${btnId} has empty label`);
+        check(
+          (btn.getAttribute("aria-label") || "").trim().length > 0,
+          `${plat.name}/${lang}: #${btnId} missing aria-label`
+        );
+
+        // Verify exactly the matching store SVG icon is visible
+        for (const iconKind of ["Apple", "Ms", "Play"]) {
+          const iconEl = doc.getElementById(`${prefix}${iconKind}Icon`);
+          check(Boolean(iconEl), `${plat.name}/${lang}: missing SVG #${prefix}${iconKind}Icon inside #${btnId}`);
+          if (iconEl) {
+            const visible = isElementVisible(iconEl);
+            if (iconKind === plat.iconKey) {
+              check(visible, `${plat.name}/${lang}: #${prefix}${iconKind}Icon should be visible`);
+            } else {
+              check(!visible, `${plat.name}/${lang}: #${prefix}${iconKind}Icon should be hidden`);
+            }
           }
         }
       }
     }
 
     // Verify Hero CTA row & Bottom CTA row each expose ALL 3 stores visibly without duplicates
-    for (const [groupName, primaryBtnId] of [
-      ["Hero CTA row", "heroDownloadBtn"],
-      ["Bottom CTA row", "bottomDownloadBtn"],
+    for (const [groupName, rowId] of [
+      ["Hero CTA row", "heroCtaRow"],
+      ["Bottom CTA row", "bottomCtaRow"],
     ]) {
-      const row = doc.getElementById(primaryBtnId)?.closest(".cta-row");
-      check(Boolean(row), `${plat.name}/${lang}: missing .cta-row for ${groupName}`);
+      const row = doc.getElementById(rowId);
+      check(Boolean(row), `${plat.name}/${lang}: missing #${rowId} for ${groupName}`);
       if (!row) continue;
 
       const visibleStoreLinks = [...row.querySelectorAll("a")].filter((a) => {
@@ -326,6 +367,23 @@ for (const lang of EXPECTED_LANGS) {
   check(/Google Play/i.test(fullPrivacyText), `privacy.html?lang=${lang}: omits Google Play / Android privacy & billing scope`);
   check(/Microsoft Store|Windows/i.test(fullPrivacyText), `privacy.html?lang=${lang}: omits Windows / Microsoft Store scope`);
   check(/StoreKit|App Store/i.test(fullPrivacyText), `privacy.html?lang=${lang}: omits App Store / StoreKit scope`);
+  check(
+    /Google ML Kit Text Recognition/i.test(fullPrivacyText),
+    `privacy.html?lang=${lang}: omits Android Google ML Kit Text Recognition on-device OCR & technical telemetry disclosure (P1-22)`
+  );
+  check(
+    /developers\.google\.com\/ml-kit\/android-data-disclosure/i.test(fullPrivacyText),
+    `privacy.html?lang=${lang}: omits official Google ML Kit Android Data Disclosure reference (P1-22)`
+  );
+  check(
+    !/en ninguna plataforma|exist on any platform|or usage data on any external server/i.test(fullPrivacyText),
+    `privacy.html?lang=${lang}: retains inaccurate blanket zero-SDK/usage claim contradicting ML Kit technical telemetry`
+  );
+  const faqQ02 = faq?.sections?.[0]?.items?.find((it) => it.id === "q02")?.a?.[lang] || "";
+  check(
+    /Google ML Kit Text Recognition/i.test(faqQ02),
+    `faq_10lang.js q02.${lang}: omits Google ML Kit Text Recognition technical telemetry clarification`
+  );
 
   const backHref = doc.getElementById("backLink")?.getAttribute("href") || "";
   check(backHref.includes(`index.html?lang=${lang}`), `privacy.html?lang=${lang}: backLink href="${backHref}"`);
@@ -359,5 +417,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `OK — Verified ${comboChecks} platform x language combinations (iPhone, Android, Windows, LinuxAmbiguous x 10 languages), 3 visible stores without duplicates in Hero & Footer, 24x10 FAQ items, media assets, privacy.html, and soporte.html.`
+  `OK — Verified ${comboChecks} platform x language combinations (iPhone, Macintosh, Android, Windows, LinuxAmbiguous, ChromeOSAmbiguous x 10 languages), explicit ambiguous-platform store chooser, 3 visible stores without duplicates in Hero & Footer, 24x10 FAQ items, media assets, ML Kit disclosure in privacy.html, and soporte.html.`
 );
